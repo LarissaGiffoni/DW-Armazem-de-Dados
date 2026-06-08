@@ -7,27 +7,56 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2 family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { display: flex; background-color: #f1f5f9; color: #1e293b; height: 100vh; overflow: hidden; }
         
         /* BARRA LATERAL (Baseada nos Casos de Uso) */
-        .sidebar { width: 280px; background-color: #0f172a; color: #ffffff; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
+        .sidebar { 
+            width: 280px; 
+            background-color: #0f172a; 
+            color: #ffffff; 
+            padding: 24px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10; /* Garante que o menu fique na camada superior para receber os cliques */
+        }
         .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
         .brand i { font-size: 28px; color: #deff9a; }
         .brand h2 { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
         .menu-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin-bottom: 12px; font-weight: 600; }
         .nav-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-        .nav-item button { width: 100%; display: flex; align-items: center; gap: 12px; color: #94a3b8; border: none; background: transparent; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 500; transition: all 0.2s; text-align: left; cursor: pointer; }
+        
+        /* Estilização dos botões interativos do menu */
+        .nav-item button { 
+            width: 100%; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            color: #94a3b8; 
+            border: none; 
+            background: transparent; 
+            padding: 12px; 
+            border-radius: 8px; 
+            font-size: 15px; 
+            font-weight: 500; 
+            transition: all 0.2s; 
+            text-align: left; 
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent; /* Remove o quadrado de foco cinza no celular */
+        }
         .nav-item.active button, .nav-item button:hover { color: #ffffff; background-color: #1e293b; }
         .nav-item.active button i { color: #deff9a; }
         .user-info { display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid #1e293b; }
         .user-avatar { width: 40px; height: 40px; background-color: #deff9a; color: #0f172a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
         
         /* CONTEÚDO PRINCIPAL */
-        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; height: 100vh; }
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; height: 100vh; position: relative; z-index: 1; }
         .header { background-color: #ffffff; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; gap: 16px; }
         .header-title h1 { font-size: 24px; font-weight: 700; color: #0f172a; }
         .header-title p { font-size: 14px; color: #64748b; margin-top: 2px; }
@@ -65,15 +94,15 @@
         tr:hover td { background-color: #f8fafc; }
         .badge-dept { background-color: #f1f5f9; color: #475569; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; display: inline-block; }
 
-        /* 📱 RESPONSIVIDADE E CORREÇÃO DE BUG (MEDIA QUERIES) */
+        /* RESPONSIVIDADE ADAPTADA */
         @media (max-width: 992px) {
             body { flex-direction: column; overflow: auto; height: auto; }
-            .sidebar { width: 100%; height: auto; padding: 16px 24px; gap: 20px; }
+            .sidebar { width: 100%; height: auto; padding: 16px 24px; gap: 20px; position: sticky; top: 0; }
             .brand { margin-bottom: 16px; }
             .menu-label { display: none; }
             .nav-links { flex-direction: row; flex-wrap: wrap; gap: 8px; }
             .nav-item { flex: 1; min-width: 140px; }
-            .nav-item button { padding: 8px 12px; justify-content: center; font-size: 13px; }
+            .nav-item button { padding: 10px 12px; justify-content: center; font-size: 14px; background-color: rgba(255,255,255,0.05); }
             .user-info { display: none; }
             .main-content { height: auto; overflow: visible; }
             .header { padding: 20px; flex-direction: column; align-items: flex-start; }
@@ -102,7 +131,7 @@
             <p class="menu-label">Módulos do Sistema</p>
             <ul class="nav-links">
                 <li class="nav-item active">
-                    <button type="button"><i class="fa-solid fa-chart-pie"></i> Painel Geral</button>
+                    <button type="button" onclick="alert('Você já está visualizando o Painel Geral com os dados consolidados.')"><i class="fa-solid fa-chart-pie"></i> Painel Geral</button>
                 </li>
                 <li class="nav-item">
                     <button type="button" onclick="alert('Simulação RF03: Consultando por Departamento na base consolidada do DW.')"><i class="fa-solid fa-building-columns"></i> Departamentos</button>
@@ -128,7 +157,7 @@
     <div class="main-content">
         <div class="header">
             <div class="header-title">
-                <h1>Painel de Controle de Produção Intelectual</h1>
+                <h1>Painel de Controle de Production Intelectual</h1>
                 <p>Consolidando SABI, Plataforma Lattes e Recursos Humanos da UCM</p>
             </div>
             <div class="status-badge">
